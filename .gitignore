@@ -1,0 +1,5 @@
+.env
+**__pycache__
+Fiass_index
+.deepeval
+.venv

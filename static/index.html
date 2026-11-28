@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>RAG Assistant</h1>
+        </header>
+
+        <main id="chat-box" class="chat-box"></main>
+
+        <form id="query-form" class="input-area">
+            <input 
+                type="text" 
+                id="query-input" 
+                placeholder="Ask a question..." 
+                autocomplete="off" 
+                required
+            >
+            <button type="submit" id="send-btn">Send</button>
+        </form>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
