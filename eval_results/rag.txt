@@ -1,0 +1,347 @@
+(.venv) amir@amirnitrov15:~/cons-AI$ python3 -m eval.rag_eval
+Loading weights: 100%|██████████████████████████████████████████████████████████████████████████| 105/105 [00:00<00:00, 13303.59it/s]
+Answered: 12/12
+✨ You're running DeepEval's latest Contextual Relevancy Metric! (using openai/gpt-oss-120b, strict=False, async_mode=False)...
+✨ You're running DeepEval's latest Faithfulness Metric! (using openai/gpt-oss-120b, strict=False, async_mode=False)...
+✨ You're running DeepEval's latest Answer Relevancy Metric! (using openai/gpt-oss-120b, strict=False, async_mode=False)...
+
+
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ 🚀 DeepEval Evaluation Results                                                                                                     │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_0 (Passed 3 metrics)                                                                                                  │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                                    │
+│  ❌ test_case_1                                                                                                                    │
+│  ├──   Input:            In whom are sovereignty and state authority vested in Nepal?                                              │
+│  │     Actual Output:    The sovereignty and state authority of Nepal are vested in the Nepalese people.                           │
+│  │                       [Article 2]                                                                                               │
+│  └── Metrics                                                                                                                       │
+│       Status ┃ Metric               ┃ Score ┃ Threshold ┃ Reason                                                                   │
+│      ━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  │
+│        FAIL  │ Contextual Relevancy │ 0.18  │ 0.70      │ The score is 0.18 because the majority of retrieved statements focus     │
+│              │                      │       │           │ on executive power and procedural matters (e.g., "The statement          │
+│              │                      │       │           │ discusses how the authority is exercised, not who it is vested in" and   │
+│              │                      │       │           │ "The statement discusses the procedural process for introducing          │
+│              │                      │       │           │ amendment bills"), which do not answer who holds sovereignty. Only one   │
+│              │                      │       │           │ statement directly addresses the query – "The sovereignty and state      │
+│              │                      │       │           │ authority of Nepal shall be vested in the Nepalese people" – so the      │
+│              │                      │       │           │ overall relevance is low.                                                │
+│        PASS  │ Faithfulness         │ 1.00  │ 0.70      │ The score is 1.00 because there are no contradi...                       │
+│        PASS  │ Answer Relevancy     │ 1.00  │ 0.70      │ The score is 1.00 because the response directly...                       │
+│                                                                                                                                    │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                                    │
+│  ❌ test_case_2                                                                                                                    │
+│  ├──   Input:            How does the Constitution describe the State of Nepal, and what does 'secular' mean in this context?      │
+│  │     Actual Output:    The Constitution says that Nepal is an **independent, indivisible, sovereign, secular, inclusive,         │
+│  │                       democratic, socialism‑oriented, federal democratic republican state**【Article 4】.                       │
+│  │                                                                                                                                 │
+│  │                       In this context, “secular” means that the state guarantees **religious and cultural freedoms,             │
+│  │                       including the protection of religion and culture handed down from the time immemorial**【Article 4】.     │
+│  └── Metrics                                                                                                                       │
+│       Status ┃ Metric               ┃ Score ┃ Threshold ┃ Reason                                                                   │
+│      ━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  │
+│        FAIL  │ Contextual Relevancy │ 0.15  │ 0.70      │ The score is 0.15 because, while the retrieval context does contain a    │
+│              │                      │       │           │ relevant sentence—"Nepal is an independent, indivisible, sovereign,      │
+│              │                      │       │           │ secular, inclusive, democratic, socialism-oriented, federal democratic   │
+│              │                      │       │           │ republican state." and a definition of "secular"—the bulk of the         │
+│              │                      │       │           │ retrieved statements are unrelated, e.g., "The statement \"The           │
+│              │                      │       │           │ territory of Nepal shall comprise...\" concerns territorial              │
+│              │                      │       │           │ boundaries" and "The statement only explains the constitutional          │
+│              │                      │       │           │ hierarchy and voidness of inconsistent laws," which do not address how   │
+│              │                      │       │           │ the Constitution describes the State or the meaning of secular,          │
+│              │                      │       │           │ leading to a very low relevance score.                                   │
+│        PASS  │ Faithfulness         │ 1.00  │ 0.70      │ The score is 1.00 because there are no contradi...                       │
+│        PASS  │ Answer Relevancy     │ 1.00  │ 0.70      │ The score is 1.00 because the response directly...                       │
+│                                                                                                                                    │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                                    │
+│  ❌ test_case_3                                                                                                                    │
+│  ├──   Input:            What are the national languages and the language of official business in Nepal?                           │
+│  │     Actual Output:    **Official language for business in Nepal**                                                               │
+│  │                       - The Nepali language in the Devanagari script is the official language of Nepal. [Article 7(1)]          │
+│  │                                                                                                                                 │
+│  │                       **National languages of Nepal**                                                                           │
+│  │                       - All languages that are spoken as mother tongues in Nepal are considered languages of the nation.        │
+│  │                       [Article 6]                                                                                               │
+│  │                                                                                                                                 │
+│  │                       *Explanation:*                                                                                            │
+│  │                       The Constitution designates Nepali as the sole language for official state business, while recognizing    │
+│  │                       every mother‑tongue language as part of the nation’s linguistic heritage. States may also choose          │
+│  │                       additional official languages for their own use, but Nepali remains the national language for all         │
+│  │                       official matters.                                                                                         │
+│  └── Metrics                                                                                                                       │
+│       Status ┃ Metric               ┃ Score ┃ Threshold ┃ Reason                                                                   │
+│      ━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  │
+│        FAIL  │ Contextual Relevancy │ 0.57  │ 0.70      │ The score is 0.57 because the context mixes relevant facts—e.g., "The    │
+│              │                      │       │           │ Nepali language in the Devnagari script shall be the official language   │
+│              │                      │       │           │ of Nepal" and "All languages spoken as the mother tongues in Nepal are   │
+│              │                      │       │           │ the languages of the nation"—with unrelated material about general       │
+│              │                      │       │           │ language rights, as noted in the irrelevancy reasons (e.g., "The         │
+│              │                      │       │           │ statement only addresses the general right to use languages..."). This   │
+│              │                      │       │           │ partial match yields a moderate relevancy score.                         │
+│        PASS  │ Faithfulness         │ 0.75  │ 0.70      │ The score is 0.75 because the actual output inc...                       │
+│        PASS  │ Answer Relevancy     │ 0.83  │ 0.70      │ The score is 0.83 because the response included...                       │
+│                                                                                                                                    │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                                    │
+│  ❌ test_case_4                                                                                                                    │
+│  ├──   Input:            Who is deemed a citizen of Nepal by descent at the commencement of the Constitution?                      │
+│  │     Actual Output:    **Answer:**                                                                                               │
+│  │                       At the commencement of the Constitution, a person is deemed a citizen of Nepal by descent if:             │
+│  │                                                                                                                                 │
+│  │                       1. The person has a permanent domicile in Nepal at that time **and**                                      │
+│  │                          * either has already obtained citizenship by descent before the Constitution began, **or**             │
+│  │                          * one of the person’s parents (father or mother) was a citizen of Nepal at the person’s birth.         │
+│  │                                                                                                                                 │
+│  │                       2. A child of a citizen who had citizenship by birth before the Constitution began will acquire           │
+│  │                       citizenship by descent upon reaching majority **provided both parents are citizens of Nepal**.            │
+│  │                                                                                                                                 │
+│  │                       These provisions are set out in **Article 11** of the Constitution.                                       │
+│  │                                                                                                                                 │
+│  │                       **Explanation:**                                                                                          │
+│  │                       Article 11 lists the conditions that qualify someone as a citizen by descent when the Constitution        │
+│  │                       first came into force. Clause (2) covers those who already have citizenship by descent or whose parent    │
+│  │                       was a citizen at birth. Clause (3) extends this to children of citizens who had birth‑based               │
+│  │                       citizenship, granting them descent‑based citizenship once they become adults, as long as both parents     │
+│  │                       are citizens. This is the legal basis for who is automatically recognized as a citizen by descent at      │
+│  │                       the start of the Constitution.                                                                            │
+│  └── Metrics                                                                                                                       │
+│       Status ┃ Metric               ┃ Score ┃ Threshold ┃ Reason                                                                   │
+│      ━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  │
+│        FAIL  │ Contextual Relevancy │ 0.50  │ 0.70      │ The score is 0.50 because the retrieval context mixes relevant           │
+│              │                      │       │           │ info—e.g., "A person who has permanent domicile in Nepal at the time     │
+│              │                      │       │           │ of commencement of this Constitution shall be a citizen of Nepal by      │
+│              │                      │       │           │ descent if (a) they obtained citizenship by descent prior to the         │
+│              │                      │       │           │ commencement, or (b) their father or mother was a citizen of Nepal at    │
+│              │                      │       │           │ their birth"—with irrelevant passages that discuss general or            │
+│              │                      │       │           │ naturalized citizenship, such as "The statement refers to 'persons who   │
+│              │                      │       │           │ have obtained the citizenship of Nepal at the time of commencement...    │
+│              │                      │       │           │ shall be the citizens of Nepal' which addresses general citizenship,     │
+│              │                      │       │           │ not specifically citizenship by descent".                                │
+│       ERROR  │ Faithfulness         │ N/A   │ 0.70      │ RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit      │
+│              │                      │       │           │ reached for model `openai/gpt-oss-120b` in organization                  │
+│              │                      │       │           │ `org_01m83tncq7eycvxmdwqpbq2ppg` service tier `on_demand` on tokens      │
+│              │                      │       │           │ per minute (TPM): Limit 8000, Used 6336, Requested 2545. Please try      │
+│              │                      │       │           │ again in 6.6075s. Need more tokens? Upgrade to Dev Tier today at         │
+│              │                      │       │           │ https://console.groq.com/settings/billing', 'type': 'tokens', 'code':    │
+│              │                      │       │           │ 'rate_limit_exceeded'}}                                                  │
+│        PASS  │ Answer Relevancy     │ 1.00  │ 0.70      │ The score is 1.00 because the response fully ad...                       │
+│                                                                                                                                    │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                                    │
+│  ❌ test_case_5                                                                                                                    │
+│  ├──   Input:            How can a foreign woman married to a Nepali citizen acquire Nepali citizenship?                           │
+│  │     Actual Output:    A foreign woman who is married to a Nepali citizen may apply for naturalised citizenship of Nepal.        │
+│  │                       According to the Constitution, a foreign woman in a matrimonial relationship with a Nepali citizen        │
+│  │                       “may, if she so wishes, acquire the naturalised citizenship of Nepal as provided for in the Federal       │
+│  │                       law”【Article 11】(6).                                                                                    │
+│  │                                                                                                                                 │
+│  │                       So, she must follow the procedures set out in the Federal law on naturalisation, which will allow her     │
+│  │                       to become a Nepali citizen.                                                                               │
+│  └── Metrics                                                                                                                       │
+│       Status ┃ Metric               ┃ Score ┃ Threshold ┃ Reason                                                                   │
+│      ━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  │
+│        FAIL  │ Contextual Relevancy │ 0.11  │ 0.70      │ The score is 0.11 because only the statement "A foreign woman who has    │
+│              │                      │       │           │ a matrimonial relationship with a citizen of Nepal may, if she so        │
+│              │                      │       │           │ wishes, acquire the naturalized citizenship of Nepal as provided for     │
+│              │                      │       │           │ in the Federal law." directly answers the question, while the other      │
+│              │                      │       │           │ retrieved statements focus on minors, descent, non‑resident              │
+│              │                      │       │           │ eligibility, and constitutional timing, which are unrelated to a         │
+│              │                      │       │           │ foreign spouse acquiring citizenship.                                    │
+│        PASS  │ Faithfulness         │ 1.00  │ 0.70      │ The score is 1.00 because there are no contradi...                       │
+│        PASS  │ Answer Relevancy     │ 1.00  │ 0.70      │ The score is 1.00 because the response fully an...                       │
+│                                                                                                                                    │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                                    │
+│  ❌ test_case_6                                                                                                                    │
+│  ├──   Input:            Does the Constitution of Nepal allow capital punishment?                                                  │
+│  │     Actual Output:    The retrieved text does not contain enough information to answer whether the Constitution of Nepal        │
+│  │                       allows capital punishment.                                                                                │
+│  └── Metrics                                                                                                                       │
+│       Status ┃ Metric               ┃ Score ┃ Threshold ┃ Reason                                                                   │
+│      ━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  │
+│        FAIL  │ Contextual Relevancy │ 0.00  │ 0.70      │ The score is 0.00 because every retrieved statement is about Nepal's     │
+│              │                      │       │           │ capital city or Supreme Court structure (e.g., "The statement refers     │
+│              │                      │       │           │ to the location of Nepal's capital city...", "The statement only         │
+│              │                      │       │           │ mentions the existence of a Supreme Court..."), and none address         │
+│              │                      │       │           │ whether the Constitution permits capital punishment.                     │
+│        PASS  │ Faithfulness         │ 1.00  │ 0.70      │ The score is 1.00 because there are no contradi...                       │
+│        PASS  │ Answer Relevancy     │ 1.00  │ 0.70      │ The score is 1.00 because the response fully ad...                       │
+│                                                                                                                                    │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                                    │
+│  ❌ test_case_7                                                                                                                    │
+│  ├──   Input:            What freedoms does the Constitution guarantee to every citizen?                                           │
+│  │     Actual Output:    **Answer:**                                                                                               │
+│  │                       The Constitution guarantees every citizen the following freedoms:                                         │
+│  │                                                                                                                                 │
+│  │                       1. **Freedom of health** – the right to free basic health services, emergency health services,            │
+│  │                       information about one’s medical treatment, equal access to health services, and access to clean           │
+│  │                       drinking water and sanitation. [Article 35]                                                               │
+│  │                       2. **Freedom of information** – the right to demand and receive information on any matter of personal     │
+│  │                       or public interest, except where confidentiality is required by law. [Article 27]                         │
+│  │                       3. **Freedom of food** – the right to food, protection from life‑threatening food scarcity, and food      │
+│  │                       sovereignty in accordance with law. [Article 36]                                                          │
+│  │                                                                                                                                 │
+│  │                       **Explanation in simple language**                                                                        │
+│  │                       These provisions mean that every person in Nepal can expect the state to provide basic health care and    │
+│  │                       clean water, to tell them about their own medical care, and to let them ask for and get information       │
+│  │                       that matters to them or the public. They also guarantee that everyone has the right to eat, that the      │
+│  │                       state must protect people from dying because of lack of food, and that people have a say in how food      │
+│  │                       is produced and distributed.                                                                              │
+│  └── Metrics                                                                                                                       │
+│       Status ┃ Metric               ┃ Score ┃ Threshold ┃ Reason                                                                   │
+│      ━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  │
+│        FAIL  │ Contextual Relevancy │ 0.56  │ 0.70      │ The score is 0.56 because the context includes a relevant freedom –      │
+│              │                      │       │           │ "Every citizen shall have the right to demand and receive information    │
+│              │                      │       │           │ on any matter of his or her interest or of public interest" – but the    │
+│              │                      │       │           │ majority of the material is about health‑related rights, as noted by     │
+│              │                      │       │           │ the irrelevancy reasons (e.g., "The statement focuses on                 │
+│              │                      │       │           │ health‑related rights ('right to free basic health services' and         │
+│              │                      │       │           │ 'emergency health services')"). This mix of partial relevance and        │
+│              │                      │       │           │ predominant off‑topic content yields a moderate score.                   │
+│        PASS  │ Faithfulness         │ 1.00  │ 0.70      │ The score is 1.00 because there are no contradi...                       │
+│        PASS  │ Answer Relevancy     │ 1.00  │ 0.70      │ The score is 1.00 because the response directly...                       │
+│                                                                                                                                    │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                                    │
+│  ❌ test_case_8                                                                                                                    │
+│  ├──   Input:            Within how many hours must an arrested person be produced before a court?                                 │
+│  │     Actual Output:    Within **twenty‑four hours** of arrest.                                                                   │
+│  │                       [Article 20] (3) states that an arrested person must be produced before the adjudicating authority        │
+│  │                       within a period of twenty‑four hours, excluding travel time.                                              │
+│  └── Metrics                                                                                                                       │
+│       Status ┃ Metric               ┃ Score ┃ Threshold ┃ Reason                                                                   │
+│      ━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  │
+│        FAIL  │ Contextual Relevancy │ 0.06  │ 0.70      │ The score is 0.06 because most of the retrieved statements are           │
+│              │                      │       │           │ unrelated (e.g., "The statement defines \"legal practitioner\"..." and   │
+│              │                      │       │           │ "The statement concerns retroactive punishment..."), and only one line   │
+│              │                      │       │           │ actually answers the question – "Any person who is arrested shall be     │
+│              │                      │       │           │ produced before the adjudicating authority within a period of            │
+│              │                      │       │           │ twenty-four hours..." – so the overall relevance is very low.            │
+│        PASS  │ Faithfulness         │ 1.00  │ 0.70      │ The score is 1.00 because there are no contradi...                       │
+│        PASS  │ Answer Relevancy     │ 1.00  │ 0.70      │ The score is 1.00 because the response directly...                       │
+│                                                                                                                                    │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_9 (Passed 3 metrics)                                                                                                  │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                                    │
+│  ❌ test_case_10                                                                                                                   │
+│  ├──   Input:            When can a person be held under preventive detention in Nepal?                                            │
+│  │     Actual Output:    A person may be held under preventive detention only when the law finds a **sufficient ground that an     │
+│  │                       immediate threat exists to Nepal’s sovereignty, territorial integrity, or public peace and order**.       │
+│  │                       [Article 23]                                                                                              │
+│  │                                                                                                                                 │
+│  │                       This means the authorities must be able to show that such a threat is present before detaining            │
+│  │                       someone.                                                                                                  │
+│  └── Metrics                                                                                                                       │
+│       Status ┃ Metric               ┃ Score ┃ Threshold ┃ Reason                                                                   │
+│      ━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  │
+│        FAIL  │ Contextual Relevancy │ 0.14  │ 0.70      │ The score is 0.14 because the majority of the retrieved statements are   │
+│              │                      │       │           │ unrelated to the question (e.g., "The statement discusses notification   │
+│              │                      │       │           │ to family members and an exception for enemy‑state citizens...", "The    │
+│              │                      │       │           │ statement concerns compensation for unlawful or bad‑faith                │
+│              │                      │       │           │ detention...", "The statement defines \"legal practitioner\" and does    │
+│              │                      │       │           │ not address when a person can be held under preventive detention.")      │
+│              │                      │       │           │ and only a few snippets actually mention the criteria ("No person        │
+│              │                      │       │           │ shall be held under preventive detention unless there is a sufficient    │
+│              │                      │       │           │ ground of the existence of an immediate threat to the sovereignty,       │
+│              │                      │       │           │ territorial integrity or public peace and order of Nepal.", "Provided    │
+│              │                      │       │           │ that this clause shall not apply to a person held in preventive          │
+│              │                      │       │           │ detention and to a citizen of an enemy state."). The limited relevance   │
+│              │                      │       │           │ yields a low contextual relevancy score.                                 │
+│        PASS  │ Faithfulness         │ 1.00  │ 0.70      │ The score is 1.00 because there are no contradi...                       │
+│        PASS  │ Answer Relevancy     │ 1.00  │ 0.70      │ The score is 1.00 because the response directly...                       │
+│                                                                                                                                    │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                                    │
+│  ❌ test_case_11                                                                                                                   │
+│  ├──   Input:            What does the Constitution say about untouchability and caste discrimination?                             │
+│  │     Actual Output:    The Constitution declares that untouchability and caste‑based discrimination are prohibited and that      │
+│  │                       all citizens are equal before the law.                                                                    │
+│  │                                                                                                                                 │
+│  │                       **Direct answer**                                                                                         │
+│  │                       - Untouchability and caste discrimination are forbidden in all public and private places, in the          │
+│  │                       provision of goods and services, at the workplace, and in any act that promotes superiority or hatred     │
+│  │                       based on caste or tribe.                                                                                  │
+│  │                       - The State must treat all citizens equally and may not discriminate on the basis of caste, tribe, or     │
+│  │                       any other ground.                                                                                         │
+│  │                       - A National Dalit Commission is established to study, monitor, and recommend measures to eliminate       │
+│  │                       caste‑based discrimination and to promote the interests of Dalits.                                        │
+│  │                                                                                                                                 │
+│  │                       **Explanation**                                                                                           │
+│  │                       Article 24 specifically bans untouchability and any form of discrimination on grounds of caste or         │
+│  │                       tribe. It also prohibits the sale or distribution of goods and services only to certain castes or         │
+│  │                       tribes, and forbids any act that propagates caste superiority or hatred.                                  │
+│  │                       Article 18 affirms equality before the law and prohibits discrimination in the application of general     │
+│  │                       laws on grounds of caste, among other grounds. It also allows the State to make special provisions for    │
+│  │                       socially or culturally backward groups, including Dalits.                                                 │
+│  │                       Article 256 creates a National Dalit Commission whose duties include studying the situation of Dalits,    │
+│  │                       formulating policies to end caste‑based discrimination, monitoring implementation of laws, and making     │
+│  │                       recommendations to the Government.                                                                        │
+│  │                                                                                                                                 │
+│  │                       These provisions together establish that the Constitution treats untouchability and caste                 │
+│  │                       discrimination as violations of fundamental rights and mandates state action to eradicate them.           │
+│  └── Metrics                                                                                                                       │
+│       Status ┃ Metric               ┃ Score ┃ Threshold ┃ Reason                                                                   │
+│      ━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  │
+│        FAIL  │ Contextual Relevancy │ 0.55  │ 0.70      │ The score is 0.55 because the context mixes relevant constitutional      │
+│              │                      │       │           │ language—e.g., "ARTICLE 24. Right against untouchability and             │
+│              │                      │       │           │ discrimination" and "No person shall be subjected to any form of         │
+│              │                      │       │           │ untouchability or discrimination..."—with many irrelevant passages,      │
+│              │                      │       │           │ such as "The statement defines 'indigent' as a low‑income person,        │
+│              │                      │       │           │ which does not address untouchability or caste discrimination," which    │
+│              │                      │       │           │ dilute the overall relevance.                                            │
+│        PASS  │ Faithfulness         │ 1.00  │ 0.70      │ The score is 1.00 because there are no contradi...                       │
+│        PASS  │ Answer Relevancy     │ 1.00  │ 0.70      │ The score is 1.00 because the response directly...                       │
+│                                                                                                                                    │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Aggregate Metrics                                                                                                                  │
+│                                                                                                                                    │
+│  Metric                              ┃ Average Score           ┃ Pass Rate                                            ┃ Total      │
+│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━ │
+│  Contextual Relevancy                │ 0.39                    │ 16.67% | passed=2 | failed=10                        │ 12         │
+│  Faithfulness                        │ 0.98                    │ 91.67% | passed=11 | failed=1                        │ 12         │
+│  Answer Relevancy                    │ 0.99                    │ 100.00% | passed=12 | failed=0                       │ 12         │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+
+⚠ WARNING: No hyperparameters logged.
+» Log hyperparameters to attribute prompts and models to your test runs.
+
+================================================================================
+
+
+✓ Evaluation completed 🎉! (time taken: 940.27s | token cost: None)
+» Test Results (12 total tests):
+   » Pass Rate: 16.67% | Passed: 2 | Failed: 10
+
+ ================================================================================ 
+
+» Want to share evals with your team, or a place for your test cases to live? ❤️ 🏡
+  » Run 'deepeval view' to analyze and save testing results on Confident AI.
+
+
+
+================================================================
+rag_pipeline (per-metric summary)
+================================================================
+  Contextual Relevancy       pass_rate=   17%  avg=0.39  min=0.00  n=12  errors=0
+  Faithfulness               pass_rate=  100%  avg=0.98  min=0.75  n=11  errors=1
+  Answer Relevancy           pass_rate=  100%  avg=0.99  min=0.83  n=12  errors=0
+================================================================

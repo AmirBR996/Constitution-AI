@@ -1,0 +1,191 @@
+(.venv) amir@amirnitrov15:~/cons-AI$ python3 -m eval.retriever_eval
+Loading weights: 100%|█████████████████████████████████████████████████████████████████| 105/105 [00:00<00:00, 11804.17it/s]
+✨ You're running DeepEval's latest Contextual Recall Metric! (using openai/gpt-oss-120b, strict=False, async_mode=True)...
+✨ You're running DeepEval's latest Contextual Precision Metric! (using openai/gpt-oss-120b, strict=False, 
+async_mode=True)...
+
+
+╭───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ 🚀 DeepEval Evaluation Results                                                                                            │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_0 (Passed 2 metrics)                                                                                         │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_1 (Passed 2 metrics)                                                                                         │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_2 (Passed 2 metrics)                                                                                         │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_3 (Passed 2 metrics)                                                                                         │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_4 (Passed 2 metrics)                                                                                         │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_5 (Passed 2 metrics)                                                                                         │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                           │
+│  ❌ test_case_6                                                                                                           │
+│  ├──   Input:              Does the Constitution of Nepal allow capital punishment?                                       │
+│  │     Actual Output:      retrieval-only evaluation                                                                      │
+│  │     Expected Output:    No. Article 16(2) states that no law shall be made for capital punishment. Article 16(1)       │
+│  │                         also gives each person the right to live with dignity.                                         │
+│  └── Metrics                                                                                                              │
+│       Status ┃ Metric               ┃ Score ┃ Threshold ┃ Reason                                                          │
+│      ━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  │
+│        FAIL  │ Contextual Recall    │ 0.00  │ 0.70      │ The score is 0.00 because neither sentence 1 nor sentence 2     │
+│              │                      │       │           │ can be linked to any node in retrieval context—node 1 only      │
+│              │                      │       │           │ discusses a capital city, node 2 covers constitutional          │
+│              │                      │       │           │ supremacy, and node 3 mentions the Supreme Court, none of       │
+│              │                      │       │           │ which reference Article 16, capital punishment, or the right    │
+│              │                      │       │           │ to live with dignity.                                           │
+│        FAIL  │ Contextual Precision │ 0.00  │ 0.70      │ The score is 0.00 because all three retrieved nodes are         │
+│              │                      │       │           │ irrelevant: node 1 "discusses the location of Nepal's capital   │
+│              │                      │       │           │ city... unrelated to the question of whether the Constitution   │
+│              │                      │       │           │ permits capital punishment," node 2 "outlines the               │
+│              │                      │       │           │ Constitution as the fundamental law of Nepal and duties to      │
+│              │                      │       │           │ observe it, but it contains no reference to capital             │
+│              │                      │       │           │ punishment," and node 3 "describes the Supreme Court's role     │
+│              │                      │       │           │ and powers, without mentioning capital punishment." Since no    │
+│              │                      │       │           │ relevant node appears at any rank, contextual precision is      │
+│              │                      │       │           │ zero.                                                           │
+│                                                                                                                           │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                           │
+│  ❌ test_case_7                                                                                                           │
+│  ├──   Input:              What freedoms does the Constitution guarantee to every citizen?                                │
+│  │     Actual Output:      retrieval-only evaluation                                                                      │
+│  │     Expected Output:    Article 17(2) guarantees every citizen these freedoms: opinion and expression; peaceful        │
+│  │                         assembly without arms; forming political parties; forming unions and associations; moving      │
+│  │                         and residing in any part of Nepal; and engaging in any occupation or employment and            │
+│  │                         establishing and operating industry, trade and business anywhere in Nepal. Each freedom is     │
+│  │                         subject to provisos that allow the making of Acts imposing reasonable restrictions, for        │
+│  │                         example on acts that undermine the nationality, sovereignty or indivisibility of Nepal.        │
+│  └── Metrics                                                                                                              │
+│       Status ┃ Metric               ┃ Score ┃ Threshold ┃ Reason                                                          │
+│      ━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  │
+│        FAIL  │ Contextual Recall    │ 0.00  │ 0.70      │ The score is 0.00 because neither sentence 1 nor sentence 2     │
+│              │                      │       │           │ of the expected output can be linked to any of the three        │
+│              │                      │       │           │ nodes (ARTICLE 35, ARTICLE 27, ARTICLE 36) in the retrieval     │
+│              │                      │       │           │ context; those nodes discuss health, information, and food      │
+│              │                      │       │           │ rights and do not mention Article 17, the listed freedoms, or   │
+│              │                      │       │           │ the provisos.                                                   │
+│        FAIL  │ Contextual Precision │ 0.00  │ 0.70      │ The score is 0.00 because the top‑ranked node (rank 1) is       │
+│              │                      │       │           │ about "free basic health services" and "access to clean         │
+│              │                      │       │           │ drinking water," which do not address constitutional            │
+│              │                      │       │           │ freedoms; the second node (rank 2) discusses the "right to      │
+│              │                      │       │           │ information," which is unrelated to opinion, assembly,          │
+│              │                      │       │           │ political parties, unions, movement, or occupation; and the     │
+│              │                      │       │           │ third node (rank 3) concerns the "right relating to food" and   │
+│              │                      │       │           │ food security, also irrelevant. With no relevant nodes          │
+│              │                      │       │           │ appearing at any rank, contextual precision is zero.            │
+│                                                                                                                           │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_8 (Passed 2 metrics)                                                                                         │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                           │
+│  ❌ test_case_9                                                                                                           │
+│  ├──   Input:              What rights does a person accused of a crime have under the Right to Justice?                  │
+│  │     Actual Output:      retrieval-only evaluation                                                                      │
+│  │     Expected Output:    Under Article 20, an arrested person must be told the grounds of arrest and has the right      │
+│  │                         to consult a legal practitioner of their choice from the time of arrest, with confidential     │
+│  │                         consultation. No one can be punished for an act that was not punishable when committed, or     │
+│  │                         given a greater punishment than the law prescribed at the time. An accused person is           │
+│  │                         presumed innocent until proven guilty, cannot be prosecuted twice for the same offence, and    │
+│  │                         cannot be compelled to be a witness against themselves. Every person has the right to a        │
+│  │                         fair hearing from an impartial, independent and competent court, and an indigent person has    │
+│  │                         the right to free legal aid as provided by law.                                                │
+│  └── Metrics                                                                                                              │
+│       Status ┃ Metric               ┃ Score ┃ Threshold ┃ Reason                                                          │
+│      ━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  │
+│        PASS  │ Contextual Recall    │ 1.00  │ 0.70      │ The score is 1.00 because every sentence in the...              │
+│        FAIL  │ Contextual Precision │ 0.58  │ 0.70      │ The score is 0.58 because the first node (rank 1) is            │
+│              │                      │       │           │ irrelevant – its reason says "The first document discusses      │
+│              │                      │       │           │ the rights of a victim of crime..." – and it is ranked ahead    │
+│              │                      │       │           │ of the two relevant nodes (ranks 2 and 3) whose reasons         │
+│              │                      │       │           │ highlight "rights relating to justice for an arrested person"   │
+│              │                      │       │           │ and "a detailed enumeration of Article 20 clauses". Those       │
+│              │                      │       │           │ higher‑ranked irrelevant results pull the precision down,       │
+│              │                      │       │           │ preventing a higher score.                                      │
+│                                                                                                                           │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_10 (Passed 2 metrics)                                                                                        │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_11 (Passed 2 metrics)                                                                                        │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_12 (Passed 2 metrics)                                                                                        │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                           │
+│  ❌ test_case_13                                                                                                          │
+│  ├──   Input:              Does the Constitution allow religious conversion?                                              │
+│  │     Actual Output:      retrieval-only evaluation                                                                      │
+│  │     Expected Output:    Article 26(1) says each person is free to profess, practice and preserve their religion        │
+│  │                         according to their faith. However, Article 26(3) says that in exercising this right no         │
+│  │                         person shall convert a person from one religion to another, or disturb the religion of         │
+│  │                         other people. Such an act is punishable by law.                                                │
+│  └── Metrics                                                                                                              │
+│       Status ┃ Metric               ┃ Score ┃ Threshold ┃ Reason                                                          │
+│      ━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  │
+│        FAIL  │ Contextual Recall    │ 0.67  │ 0.70      │ The score is 0.67 because sentences 1 and 2 are backed by       │
+│              │                      │       │           │ node 1 in the retrieval context, while sentence 3 lacks any     │
+│              │                      │       │           │ supporting node.                                                │
+│        PASS  │ Contextual Precision │ 1.00  │ 0.70      │ The score is 1.00 because the relevant node (ra...              │
+│                                                                                                                           │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_14 (Passed 2 metrics)                                                                                        │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_15 (Passed 2 metrics)                                                                                        │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_16 (Passed 2 metrics)                                                                                        │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_17 (Passed 2 metrics)                                                                                        │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_18 (Passed 2 metrics)                                                                                        │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Aggregate Metrics                                                                                                         │
+│                                                                                                                           │
+│  Metric                            ┃ Average Score          ┃ Pass Rate                                       ┃ Total     │
+│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━ │
+│  Contextual Recall                 │ 0.88                   │ 84.21% | passed=16 | failed=3                   │ 19        │
+│  Contextual Precision              │ 0.86                   │ 84.21% | passed=16 | failed=3                   │ 19        │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+
+⚠ WARNING: No prompts logged.
+» Log prompts to evaluate and optimize your prompt templates and models.
+
+================================================================================
+
+
+✓ Evaluation completed 🎉! (time taken: 560.94s | token cost: None)
+» Test Results (19 total tests):
+   » Pass Rate: 78.95% | Passed: 15 | Failed: 4
+
+ ================================================================================ 
+
+» Want to share evals with your team, or a place for your test cases to live? ❤️ 🏡
+  » Run 'deepeval view' to analyze and save testing results on Confident AI.
+
+
+
+retriever evaluation
+----------------------------------------
+Contextual Recall: 0.8772
+Contextual Precision: 0.8553
+(.venv) amir@amirnitrov15:~/cons-AI$ 

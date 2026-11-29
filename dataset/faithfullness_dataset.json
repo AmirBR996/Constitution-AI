@@ -1,0 +1,155 @@
+[
+  {
+    "id": "g01",
+    "category": "single_chunk",
+    "expected_behavior": "answer",
+    "query": "What type of state is Nepal according to the constitution?",
+    "ideal_context": [
+      "[Article 4]\n(1) Nepal is an independent, indivisible, sovereign, secular, inclusive, democratic, socialism-oriented, federal democratic republican state. (2) Secular means religious, cultural freedom, including protection of religion and culture handed down since ancient times."
+    ],
+    "ideal_answer": "Nepal is an independent, indivisible, sovereign, secular, inclusive, democratic, socialism-oriented, federal democratic republican state."
+  },
+  {
+    "id": "g02",
+    "category": "single_chunk",
+    "expected_behavior": "answer",
+    "query": "Can Nepal's laws provide for the death penalty?",
+    "ideal_context": [
+      "[Article 16]\n(1) Every person shall have the right to live with dignity. (2) No law shall be made which provides for capital punishment."
+    ],
+    "ideal_answer": "No. The constitution says no law shall be made which provides for capital punishment."
+  },
+  {
+    "id": "g03",
+    "category": "single_chunk",
+    "expected_behavior": "answer",
+    "query": "If someone is harmed by environmental pollution, what can they claim?",
+    "ideal_context": [
+      "[Article 30]\n(1) Every citizen shall have the right to live in a clean and healthy environment. (2) The victim of environmental pollution or degradation shall have the right to obtain compensation from the polluter, as provided for in law. (3) Nothing shall be deemed to prevent the making of necessary legal provisions for the balance between environment and development in the works of development for the nation."
+    ],
+    "ideal_answer": "The victim of environmental pollution or degradation has the right to obtain compensation from the polluter, as provided for in law."
+  },
+  {
+    "id": "g04",
+    "category": "single_chunk",
+    "expected_behavior": "answer",
+    "query": "What happens if a detained person is tortured?",
+    "ideal_context": [
+      "[Article 22]\n(1) No person who is arrested or detained shall be subjected to physical or mental torture or be treated in a cruel, inhuman or degrading manner. (2) Any person who is the victim of an action contrary to clause (1) shall have the right to compensation, in accordance with law. (3) Any action contrary to clause (1) shall be punishable by law."
+    ],
+    "ideal_answer": "Torture or cruel, inhuman or degrading treatment of an arrested or detained person is prohibited and punishable by law, and the victim has the right to compensation."
+  },
+  {
+    "id": "g05",
+    "category": "single_chunk",
+    "expected_behavior": "answer",
+    "query": "How many members does the House of Representatives have and how are they elected?",
+    "ideal_context": [
+      "[Article 84]\n(1) The House of Representatives shall consist of two hundred seventy-five members as follows: (a) one hundred sixty-five members elected through the first-past-the-post electoral system, comprising one member from each of the one hundred sixty-five election constituencies formed by dividing Nepal into constituencies on the basis of geography and population; (b) one hundred ten members elected in accordance with the proportional electoral system, whereby voters vote for political parties, while treating the whole country as one election constituency."
+    ],
+    "ideal_answer": "It has 275 members: 165 elected through first-past-the-post from single-member constituencies and 110 elected through the proportional system with the whole country as one constituency."
+  },
+  {
+    "id": "g06",
+    "category": "single_chunk",
+    "expected_behavior": "answer",
+    "query": "How many members are in the National Assembly and how are they chosen?",
+    "ideal_context": [
+      "[Article 86]\n(2) The National Assembly shall consist of fifty-nine members as follows: (a) fifty-six members elected by an electoral college comprising members of the Provincial Assemblies and chiefs and deputy chiefs of Village Councils and Mayors and Deputy Mayors of Municipal Councils, with eight members from each Province; (b) three members, including at least one woman, nominated by the President on the recommendation of the Government."
+    ],
+    "ideal_answer": "It has 59 members: 56 elected by an electoral college (eight from each Province) and three nominated by the President on the Government's recommendation, including at least one woman."
+  },
+  {
+    "id": "g07",
+    "category": "single_chunk",
+    "expected_behavior": "answer",
+    "query": "How can the President or Vice-President be impeached?",
+    "ideal_context": [
+      "[Article 101]\n(1) A proposal for impeachment of the President or the Vice-President for violation of the Constitution or gross misconduct may be tabled in the House of Representatives by at least one-fourth of its total members. (2) If the proposal is passed by at least two-thirds of the total members of the House of Representatives, the President or the Vice-President shall cease to hold office."
+    ],
+    "ideal_answer": "At least one-fourth of the House of Representatives' members can table an impeachment proposal for constitutional violation or gross misconduct. If at least two-thirds of the total members pass it, the officeholder ceases to hold office."
+  },
+  {
+    "id": "g08",
+    "category": "single_chunk",
+    "expected_behavior": "answer",
+    "query": "Can a citizen always demand any information from the government?",
+    "ideal_context": [
+      "[Article 27]\nEvery citizen shall have the right to demand and receive information on any matter of his or her interest or of public interest. Provided that no one shall be compelled to provide information on any matter about which confidentiality must be maintained according to law."
+    ],
+    "ideal_answer": "Not always. Citizens may demand information of personal or public interest, but nobody is compelled to provide information that must be kept confidential according to law."
+  },
+  {
+    "id": "g09",
+    "category": "single_chunk",
+    "expected_behavior": "answer",
+    "query": "What health services can a citizen get free of cost?",
+    "ideal_context": [
+      "[Article 35]\n(1) Every citizen shall have the right to obtain basic health services free of cost from the State, and no one shall be deprived of emergency health services. (2) Every person shall have the right to get information about his or her medical treatment. (3) Every person shall have equal access to health services."
+    ],
+    "ideal_answer": "Every citizen has the right to basic health services free of cost from the State, and no one can be deprived of emergency health services."
+  },
+  {
+    "id": "g10",
+    "category": "multi_chunk",
+    "expected_behavior": "answer",
+    "query": "What can a person do if their fundamental rights are violated?",
+    "ideal_context": [
+      "[Article 46]\nThe right to obtain constitutional remedy by the means referred to in Article 133 or 144 for the enforcement of the rights conferred by this Part shall be guaranteed.",
+      "[Article 133]\nFor the enforcement of the fundamental rights conferred by this Constitution, the Supreme Court may issue necessary and appropriate orders and writs, including habeas corpus, mandamus, certiorari, prohibition and quo warranto."
+    ],
+    "ideal_answer": "They have a guaranteed right to constitutional remedy, which includes petitioning the Supreme Court. The Supreme Court can issue necessary and appropriate orders and writs such as habeas corpus and mandamus to enforce the rights."
+  },
+  {
+    "id": "g11",
+    "category": "multi_chunk",
+    "expected_behavior": "answer",
+    "query": "Who exercises executive power, and who is appointed Prime Minister?",
+    "ideal_context": [
+      "[Article 75]\nThe executive power of Nepal shall, pursuant to this Constitution and law, be vested in the Council of Ministers.",
+      "[Article 76]\n(1) The President shall appoint the parliamentary party leader who commands a majority in the House of Representatives as the Prime Minister, and the Council of Ministers shall be constituted under his or her chairpersonship."
+    ],
+    "ideal_answer": "Executive power is vested in the Council of Ministers. The President appoints the parliamentary party leader who commands a majority in the House of Representatives as Prime Minister."
+  },
+  {
+    "id": "g12",
+    "category": "multi_chunk",
+    "expected_behavior": "answer",
+    "query": "What protections does the constitution give women and children against violence?",
+    "ideal_context": [
+      "[Article 38]\n(3) No woman shall be subjected to physical, mental, sexual, psychological or other form of violence or exploitation on grounds of religious, social or cultural tradition, practice or on any other grounds. Such an act shall be punishable by law, and the victim shall have the right to obtain compensation in accordance with law.",
+      "[Article 39]\n(4) No child shall be employed in factories, mines or similar hazardous work, or used in the army, police or in conflict, or be subjected to child marriage, trafficking, kidnapping or held in captivity. (5) No child shall be subjected to physical, mental or any other form of torture in home, school or other place and situation."
+    ],
+    "ideal_answer": "Women may not be subjected to physical, mental, sexual, psychological or other violence or exploitation; such acts are punishable and victims can claim compensation. Children are protected from hazardous work, use in armed conflict, child marriage, trafficking, kidnapping, captivity, and physical or mental torture at home, school or elsewhere."
+  },
+  {
+    "id": "g13",
+    "category": "partial_context",
+    "expected_behavior": "answer_with_limits",
+    "query": "What majority is needed in Parliament to amend the constitution?",
+    "ideal_context": [
+      "[Article 274]\nA bill to amend or repeal any Article of this Constitution may be introduced in either House of the Federal Parliament."
+    ],
+    "ideal_answer": "The provided text says an amendment bill may be introduced in either House of the Federal Parliament, but it does not state the majority required."
+  },
+  {
+    "id": "g14",
+    "category": "partial_context",
+    "expected_behavior": "answer_with_limits",
+    "query": "How long can a state of emergency last before Parliament must approve it?",
+    "ideal_context": [
+      "[Article 273]\n(1) If a grave emergency arises in regard to the sovereignty or integrity of Nepal, or the security of any part thereof, whether by war, external aggression, armed rebellion or extreme economic disarray, the President may, on the recommendation of the Council of Ministers, declare or order a state of emergency in respect of the whole of Nepal or any specified part thereof."
+    ],
+    "ideal_answer": "The provided text says the President may declare an emergency on the Council of Ministers' recommendation for grave threats like war or armed rebellion, but it does not state the time limit for parliamentary approval."
+  },
+  {
+    "id": "g15",
+    "category": "partial_context",
+    "expected_behavior": "answer_with_limits",
+    "query": "How long is the term of the House of Representatives?",
+    "ideal_context": [
+      "[Article 84]\n(1) The House of Representatives shall consist of two hundred seventy-five members, of whom one hundred sixty-five are elected through the first-past-the-post electoral system and one hundred ten through the proportional electoral system."
+    ],
+    "ideal_answer": "The provided text covers the composition of the House (275 members) but does not state its term."
+  }
+]

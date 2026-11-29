@@ -1,0 +1,74 @@
+[
+  {
+    "id": "c001",
+    "query": "What is the legal status of the Constitution of Nepal, and what happens to laws that conflict with it?",
+    "ideal_answer": "The Constitution is the fundamental law of Nepal. Any law that is inconsistent with it is void to the extent of that inconsistency. It is also the duty of every person to uphold the Constitution.",
+    "source": "Article 1"
+  },
+  {
+    "id": "c002",
+    "query": "In whom are sovereignty and state authority vested in Nepal?",
+    "ideal_answer": "The sovereignty and state authority of Nepal are vested in the Nepali people. The exercise of that sovereignty and authority must follow the provisions of the Constitution.",
+    "source": "Article 2"
+  },
+  {
+    "id": "c003",
+    "query": "How does the Constitution describe the State of Nepal, and what does 'secular' mean in this context?",
+    "ideal_answer": "Article 4(1) describes Nepal as an independent, indivisible, sovereign, secular, inclusive democratic, socialism-oriented federal democratic republican state. The explanation attached to the article says that 'secular' means protection of the religion and culture practiced since ancient times, along with religious and cultural freedom.",
+    "source": "Article 4(1)"
+  },
+  {
+    "id": "c004",
+    "query": "What are the national languages and the language of official business in Nepal?",
+    "ideal_answer": "All the mother tongues spoken in Nepal are national languages (Article 6). The Nepali language written in Devanagari script is the language of official business (Article 7(1)). In addition to Nepali, a province may select one or more national languages spoken by the majority of its people as a language of official business, under provincial law (Article 7(2)). Other language matters are decided by the Government of Nepal on the recommendation of the Language Commission (Article 7(3)).",
+    "source": "Articles 6 and 7"
+  },
+  {
+    "id": "c005",
+    "query": "Who is deemed a citizen of Nepal by descent at the commencement of the Constitution?",
+    "ideal_answer": "Persons who have their permanent domicile in Nepal and who fall into one of two groups are deemed citizens by descent. The first group is persons who already acquired Nepali citizenship by descent before the commencement of the Constitution. The second group is any person whose father or mother was a citizen of Nepal at the time of that person's birth.",
+    "source": "Article 11(2)"
+  },
+  {
+    "id": "c006",
+    "query": "How can a foreign woman married to a Nepali citizen acquire Nepali citizenship?",
+    "ideal_answer": "If a foreign woman married to a Nepali citizen wishes, she may acquire naturalized citizenship of Nepal as provided for by the federal law.",
+    "source": "Article 11(6)"
+  },
+  {
+    "id": "c007",
+    "query": "Does the Constitution of Nepal allow capital punishment?",
+    "ideal_answer": "No. Article 16(2) states that no law shall be made for capital punishment. Article 16(1) also gives each person the right to live with dignity.",
+    "source": "Article 16"
+  },
+  {
+    "id": "c008",
+    "query": "What freedoms does the Constitution guarantee to every citizen?",
+    "ideal_answer": "Article 17(2) guarantees every citizen these freedoms: opinion and expression; peaceful assembly without arms; forming political parties; forming unions and associations; moving and residing in any part of Nepal; and engaging in any occupation or employment and establishing and operating industry, trade and business anywhere in Nepal. Each freedom is subject to provisos that allow the making of Acts imposing reasonable restrictions, for example on acts that undermine the nationality, sovereignty or indivisibility of Nepal.",
+    "source": "Article 17(2)"
+  },
+  {
+    "id": "c009",
+    "query": "Within how many hours must an arrested person be produced before a court?",
+    "ideal_answer": "Every arrested person must be produced before a judicial authority within twenty-four hours of the arrest, excluding the time needed for travel from the place of arrest to that authority. The person cannot be held in custody beyond that period except on the order of the authority. This clause does not apply to a person in preventive detention or to a citizen of an enemy state.",
+    "source": "Article 20(3)"
+  },
+  {
+    "id": "c010",
+    "query": "What rights does a person accused of a crime have under the Right to Justice?",
+    "ideal_answer": "Under Article 20, an arrested person must be told the grounds of arrest and has the right to consult a legal practitioner of their choice from the time of arrest, with confidential consultation. No one can be punished for an act that was not punishable when committed, or given a greater punishment than the law prescribed at the time. An accused person is presumed innocent until proven guilty, cannot be prosecuted twice for the same offence, and cannot be compelled to be a witness against themselves. Every person has the right to a fair hearing from an impartial, independent and competent court, and an indigent person has the right to free legal aid as provided by law.",
+    "source": "Article 20"
+  },
+  {
+    "id": "c011",
+    "query": "When can a person be held under preventive detention in Nepal?",
+    "ideal_answer": "A person can be held under preventive detention only if there is sufficient ground to believe that there exists an immediate threat to the sovereignty and territorial integrity of Nepal or to public peace and order. A family member or close relative must be immediately informed of the person's condition, as provided by law. If an official holds someone in preventive detention against the law and with malicious intention, the person is entitled to compensation.",
+    "source": "Article 23"
+  },
+  {
+    "id": "c012",
+    "query": "What does the Constitution say about untouchability and caste discrimination?",
+    "ideal_answer": "No person may be treated with any kind of untouchability or discrimination in any private or public place on grounds of caste, ethnicity, origin, community, occupation or physical condition. Racial discrimination in the workplace is also prohibited. Any untouchability or discrimination contrary to this article is punishable by law as a serious social crime, and the victim has the right to compensation as provided by law.",
+    "source": "Article 24"
+  }
+]
