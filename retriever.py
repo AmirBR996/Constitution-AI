@@ -9,6 +9,7 @@ from langchain_core.documents import Document
 from langchain_community.vectorstores import FAISS
 from langchain_community.retrievers import BM25Retriever
 from langchain_experimental.text_splitter import SemanticChunker
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_ollama import OllamaEmbeddings
 
 
@@ -20,6 +21,11 @@ DENSE_K = 10
 BM25_K = 10
 FINAL_K = 3
 RERANK_CANDIDATES = 20
+EXACT_MATCH_K = 2
+
+MAX_CHUNK_CHARS = 1200
+MAX_CONTEXT_CHARS = 4000
+MIN_CHARS = 30
 
 RRF_K = 60
 DENSE_WEIGHT = 0.6
@@ -27,10 +33,7 @@ BM25_WEIGHT = 0.4
 
 RERANKER_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
-ARTICLE_PATTERN = re.compile(
-    r"\barticles?\s+(\d+)\b",
-    re.IGNORECASE
-)
+ARTICLE_PATTERN = re.compile(r"\barticles?\s+(\d+)\b", re.IGNORECASE)
 
 
 @lru_cache(maxsize=1)
@@ -40,12 +43,7 @@ def get_embeddings():
 
 @lru_cache(maxsize=1)
 def get_vectorstore():
-
-    if (
-        (FAISS_PATH / "index.faiss").exists()
-        and (FAISS_PATH / "index.pkl").exists()
-    ):
-        print("vectorstore loaded!")
+    if (FAISS_PATH / "index.faiss").exists() and (FAISS_PATH / "index.pkl").exists():
         return FAISS.load_local(
             str(FAISS_PATH),
             get_embeddings(),
@@ -55,57 +53,55 @@ def get_vectorstore():
     if not PDF_PATH.exists():
         raise FileNotFoundError("Constitution PDF not found")
 
-    text = []
+    pages = []
 
     with pdfplumber.open(PDF_PATH) as pdf:
         for page in pdf.pages:
             content = page.extract_text()
             if content:
-                text.append(content)
+                pages.append(content)
 
-    text = "\n\n".join(text)
-
-    sections = re.split(
-        r"(?im)(?=^\s*ARTICLE\s+\d+\b)",
-        text
-    )
+    text = "\n\n".join(pages)
 
     sections = [
         section.strip()
-        for section in sections
-        if len(section.strip()) > 50
+        for section in re.split(r"(?im)(?=^\s*ARTICLE\s+\d+\b)", text)
+        if len(section.strip()) > MIN_CHARS
     ]
 
-    splitter = SemanticChunker(
+    semantic_splitter = SemanticChunker(
         get_embeddings(),
         breakpoint_threshold_type="percentile",
         breakpoint_threshold_amount=85
     )
 
+    size_splitter = RecursiveCharacterTextSplitter(
+        chunk_size=MAX_CHUNK_CHARS,
+        chunk_overlap=100
+    )
+
     documents = []
 
     for section in sections:
-
-        match = re.match(
-            r"(?i)^\s*ARTICLE\s+(\d+)\b",
-            section
-        )
-
+        match = re.match(r"(?i)^\s*ARTICLE\s+(\d+)\b", section)
         article = match.group(1) if match else "Unknown"
 
-        if len(section) > 1500:
-            chunks = splitter.split_text(section)
-        else:
-            chunks = [section]
+        chunks = semantic_splitter.split_text(section) if len(section) > 1500 else [section]
 
+        final_chunks = []
         for chunk in chunks:
+            if len(chunk) > MAX_CHUNK_CHARS:
+                final_chunks.extend(size_splitter.split_text(chunk))
+            else:
+                final_chunks.append(chunk)
 
+        for chunk in final_chunks:
             chunk = chunk.strip()
 
-            if len(chunk) < 100:
+            if len(chunk) < MIN_CHARS:
                 continue
 
-            if not chunk.upper().startswith(f"ARTICLE {article}"):
+            if article != "Unknown" and not chunk.upper().startswith(f"ARTICLE {article}"):
                 chunk = f"[Article {article}]\n{chunk}"
 
             documents.append(
@@ -123,17 +119,8 @@ def get_vectorstore():
 
     FAISS_PATH.mkdir(parents=True, exist_ok=True)
 
-    print("Building vectorstore!")
-
-    vectorstore = FAISS.from_documents(
-        documents,
-        get_embeddings()
-    )
-
+    vectorstore = FAISS.from_documents(documents, get_embeddings())
     vectorstore.save_local(str(FAISS_PATH))
-
-    print(" vectorstore saved!")
-
 
     return vectorstore
 
@@ -145,7 +132,6 @@ def get_documents():
 
 @lru_cache(maxsize=1)
 def get_bm25():
-
     retriever = BM25Retriever.from_documents(
         get_documents(),
         preprocess_func=lambda text: [
@@ -153,63 +139,56 @@ def get_bm25():
             if not t.isdigit()
         ]
     )
-
     retriever.k = BM25_K
-
     return retriever
 
 
 @lru_cache(maxsize=1)
 def get_dense():
-
     return get_vectorstore().as_retriever(
         search_type="mmr",
-        search_kwargs={
-            "k": DENSE_K,
-            "fetch_k": 30,
-            "lambda_mult": 0.5
-        }
+        search_kwargs={"k": DENSE_K, "fetch_k": 30, "lambda_mult": 0.5}
     )
 
 
 @lru_cache(maxsize=1)
 def get_reranker():
-    return CrossEncoder(
-        RERANKER_MODEL,
-        device="cpu"
-    )
+    return CrossEncoder(RERANKER_MODEL, device="cpu")
+
+
+def doc_key(doc):
+    return (doc.metadata.get("article"), doc.page_content)
+
+
+def build_context(docs):
+    parts = []
+    total = 0
+
+    for doc in docs:
+        text = doc.page_content[:MAX_CHUNK_CHARS]
+        if parts and total + len(text) > MAX_CONTEXT_CHARS:
+            break
+        parts.append(text)
+        total += len(text)
+
+    return "\n\n".join(parts)
 
 
 def retrieve(query: str) -> dict:
-
     dense_docs = get_dense().invoke(query)
     bm25_docs = get_bm25().invoke(query)
 
     scores = {}
     documents = {}
 
-    for docs, weight in [
-        (dense_docs, DENSE_WEIGHT),
-        (bm25_docs, BM25_WEIGHT)
-    ]:
-
+    for docs, weight in [(dense_docs, DENSE_WEIGHT), (bm25_docs, BM25_WEIGHT)]:
         for rank, doc in enumerate(docs, start=1):
-
-            key = (
-                doc.metadata.get("article"),
-                doc.page_content
-            )
-
+            key = doc_key(doc)
             documents[key] = doc
             scores[key] = scores.get(key, 0) + weight / (RRF_K + rank)
 
-    ranked = sorted(
-        scores,
-        key=scores.get,
-        reverse=True
-    )
-
-    candidates = [documents[key] for key in ranked]
+    ranked_keys = sorted(scores, key=scores.get, reverse=True)
+    fused = [documents[key] for key in ranked_keys]
 
     article_numbers = ARTICLE_PATTERN.findall(query)
 
@@ -217,59 +196,43 @@ def retrieve(query: str) -> dict:
         doc for doc in get_documents()
         if doc.metadata.get("article") in article_numbers
     ]
+    exact_keys = {doc_key(doc) for doc in exact_docs}
 
-    candidates = list({
-        (doc.metadata.get("article"), doc.page_content): doc
-        for doc in exact_docs + candidates
-    }.values())
+    merged = {doc_key(doc): doc for doc in exact_docs[:RERANK_CANDIDATES] + fused}
+    candidates = list(merged.values())[:RERANK_CANDIDATES]
 
-    candidates = candidates[:RERANK_CANDIDATES]
+    if not candidates:
+        return {"context": "", "documents": []}
 
-    if candidates:
-
-        scores = get_reranker().predict([
-            (query, doc.page_content)
-            for doc in candidates
-        ])
-
-        ranked_docs = sorted(
-            zip(candidates, scores),
-            key=lambda x: float(x[1]),
-            reverse=True
-        )
-
-        reranked = [
-            Document(
-                page_content=doc.page_content,
-                metadata={
-                    **doc.metadata,
-                    "rerank_score": float(score)
-                }
-            )
-            for doc, score in ranked_docs[:FINAL_K]
-        ]
-
-    else:
-        reranked = []
-
-    exact_docs = exact_docs[:FINAL_K]
-
-    exact_contents = {
-        doc.page_content for doc in exact_docs
-    }
-
-    final_docs = exact_docs + [
-        doc for doc in reranked
-        if doc.page_content not in exact_contents
-    ]
-
-    final_docs = final_docs[:FINAL_K + 2]
-
-    context = "\n\n".join(
-        doc.page_content for doc in final_docs
+    rerank_scores = get_reranker().predict(
+        [(query, doc.page_content) for doc in candidates]
     )
 
+    ranked = sorted(
+        zip(candidates, rerank_scores),
+        key=lambda x: float(x[1]),
+        reverse=True
+    )
+
+    scored_docs = [
+        Document(
+            page_content=doc.page_content,
+            metadata={**doc.metadata, "rerank_score": float(score)}
+        )
+        for doc, score in ranked
+    ]
+
+    picked = [d for d in scored_docs if doc_key(d) in exact_keys][:EXACT_MATCH_K]
+    picked_keys = {doc_key(d) for d in picked}
+
+    for doc in scored_docs:
+        if len(picked) >= FINAL_K:
+            break
+        if doc_key(doc) not in picked_keys:
+            picked.append(doc)
+            picked_keys.add(doc_key(doc))
+
     return {
-        "context": context,
-        "documents": final_docs
+        "context": build_context(picked),
+        "documents": picked
     }

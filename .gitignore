@@ -1,5 +1,6 @@
 .env
 **__pycache__
-Fiass_index
+Faiss_index
 .deepeval
 .venv
+users.db
