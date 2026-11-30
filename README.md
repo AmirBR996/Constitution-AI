@@ -194,7 +194,7 @@ Measures the full system: retrieval, generation and prompt together.
 
 | Metric | Average Score | Pass Rate | Total |
 |---|---|---|---|
-| Contextual Relevancy | 0.86 | 16.67% (2 passed, 10 failed) | 12 |
+| Contextual Relevancy | 0.86 | 86.67% (10 passed, 2 failed) | 12 |
 | Faithfulness | 0.98 | 91.67% (11 passed, 1 failed) | 12 |
 | Answer Relevancy | 0.99 | 100.00% (12 passed, 0 failed) | 12 |
 
