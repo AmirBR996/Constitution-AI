@@ -10,7 +10,7 @@ from langchain_community.vectorstores import FAISS
 from langchain_community.retrievers import BM25Retriever
 from langchain_experimental.text_splitter import SemanticChunker
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_ollama import OllamaEmbeddings
+from langchain_huggingface import HuggingFaceEmbeddings
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -38,7 +38,11 @@ ARTICLE_PATTERN = re.compile(r"\barticles?\s+(\d+)\b", re.IGNORECASE)
 
 @lru_cache(maxsize=1)
 def get_embeddings():
-    return OllamaEmbeddings(model="embeddinggemma:latest")
+    return HuggingFaceEmbeddings(
+        model_name="sentence-transformers/all-MiniLM-L6-v2",
+        model_kwargs={"device": "cpu"},
+        encode_kwargs={"normalize_embeddings": True}
+    )
 
 
 @lru_cache(maxsize=1)

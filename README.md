@@ -2,6 +2,8 @@
 
 A retrieval-augmented chatbot that answers questions about the Constitution of Nepal using only retrieved constitutional text, with citations to the relevant Articles.
 
+Docker image: [`amirbhattarai/cons-ai`](https://hub.docker.com/r/amirbhattarai/cons-ai)
+
 ## Features
 
 - **Hybrid retrieval**: dense search (FAISS, MMR) and keyword search (BM25), fused with Reciprocal Rank Fusion and re-ranked by a cross-encoder
@@ -14,6 +16,7 @@ A retrieval-augmented chatbot that answers questions about the Constitution of N
 - **Model fallback**: a LiteLLM router switches to backup models when the primary model fails
 - **Grounded answers**: the system prompt restricts answers to retrieved context and requires Article citations
 - **User accounts**: registration, login and saved chat threads
+- **Docker image**: prebuilt image available as `amirbhattarai/cons-ai`
 
 ## Architecture
 
@@ -54,6 +57,7 @@ LLM via LiteLLM router (primary + fallbacks) --> streamed answer with citations
 | Database | SQLite (users, threads, usage logs) |
 | Evaluation | DeepEval |
 | Frontend | Static HTML/JS |
+| Packaging | Docker |
 
 ## Project Structure
 
@@ -83,6 +87,58 @@ cons-AI/
 
 ## Setup
 
+You can run the project with Docker (recommended) or from source.
+
+### Option 1: Docker
+
+Requirements: [Docker](https://docs.docker.com/get-docker/) and [Ollama](https://ollama.com) running on the host (used for embeddings).
+
+1. Pull the embedding model on the host:
+
+   ```bash
+   ollama pull embeddinggemma
+   ```
+
+2. Create a `.env` file:
+
+   ```
+   GROQ_API_KEY=your_key
+   NVIDIA_NIM_API_KEY=your_key
+   GEMINI_API_KEY=your_key
+   ```
+
+3. Pull and run the image:
+
+   ```bash
+   docker pull amirbhattarai/cons-ai
+
+   docker run -d \
+     --name cons-ai \
+     -p 8000:8000 \
+     --env-file .env \
+     --add-host=host.docker.internal:host-gateway \
+     amirbhattarai/cons-ai
+   ```
+
+4. Open [http://localhost:8000](http://localhost:8000).
+
+Useful commands:
+
+```bash
+docker logs -f cons-ai      # follow logs
+docker stop cons-ai         # stop the container
+docker start cons-ai        # start it again
+docker rm -f cons-ai        # remove it
+```
+
+Notes:
+
+- The container must be able to reach Ollama on the host. `--add-host=host.docker.internal:host-gateway` makes the host reachable as `host.docker.internal` on Linux. On Docker Desktop (macOS, Windows) it works by default. If the app reads the Ollama address from an environment variable, set it to `http://host.docker.internal:11434`.
+- The FAISS index is built on the first request. To keep the index and the SQLite database across container removals, mount volumes for them (for example `-v cons_ai_index:/app/Faiss_index`; adjust the path to match the image's working directory).
+- Never bake API keys into an image or commit `.env` to git.
+
+### Option 2: From source
+
 Requirements: Python 3.12 or 3.13 recommended, and [Ollama](https://ollama.com) installed.
 
 ```bash
@@ -108,7 +164,7 @@ Place the Constitution PDF at `dataset/constitution.pdf`, then start the server:
 uvicorn main:app --reload
 ```
 
-Open `http://localhost:8000`. The FAISS index is built on the first request and saved to `Faiss_index/`. Delete that folder whenever you change chunking settings so the index rebuilds.
+Open [http://localhost:8000](http://localhost:8000). The FAISS index is built on the first request and saved to `Faiss_index/`. Delete that folder whenever you change chunking settings so the index rebuilds.
 
 ## Evaluation
 
@@ -168,7 +224,7 @@ Each run prints a per-metric summary with the number of judged cases and any jud
 
 ## Limitations
 
-- Memory stores are in-process, so short-term and long-term memory reset when the server restarts
+- Memory stores are in-process, so short-term and long-term memory reset when the server (or container) restarts
 - Questions in Romanized Nepali retrieve poorly against the English text
 - The evaluation set is small, so scores can move several points between runs
 - Authentication does not yet use signed tokens
@@ -181,6 +237,7 @@ Each run prints a per-metric summary with the number of judged cases and any jud
 - Larger golden set with paraphrases and out-of-scope questions
 - Token-based authentication
 - Persistent memory storage
+- Docker Compose setup bundling Ollama
 
 ## Disclaimer
 

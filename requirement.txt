@@ -2,7 +2,6 @@ fastapi
 uvicorn[standard]
 pydantic[email]
 langchain-core
-langchain-ollama
 langgraph.checkpoint.sqlite
 langchain-mcp-adapters
 langgraph
@@ -19,4 +18,5 @@ deepeval
 sentry-sdk
 langchain-litellm
 bs4
+langchain_huggingface
 ddgs
